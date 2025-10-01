@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Survey Preview</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      body {
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "Roboto", sans-serif;
+      }
+
+      .question-card {
+        max-width: 430px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div
+      class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden"
+    >
+      <!-- Header -->
+      <div id="survey-header" class="px-6 py-4 relative overflow-hidden">
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-white/20 via-white/10 to-transparent"
+        ></div>
+        <div class="relative z-10 flex items-center justify-between">
+          <div class="flex items-center space-x-4">
+            <!-- Logo -->
+            <div
+              class="w-10 h-10 rounded-full flex items-center justify-center shadow-lg"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  rgba(255, 255, 255, 0.3),
+                  rgba(255, 255, 255, 0.1)
+                );
+                border: 2px solid rgba(255, 255, 255, 0.2);
+              "
+            >
+              <svg
+                class="w-6 h-6 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"
+                />
+                <path
+                  d="M9 12l2 2 4-4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  fill="none"
+                />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white">Survey Preview</h2>
+              <p class="text-white/90 text-sm" id="question-counter">
+                Question 1 / 5
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="window.close()"
+            class="w-8 h-8 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-all"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="h-2 bg-gray-200">
+        <div
+          id="progress-bar"
+          class="h-full transition-all duration-500 ease-out"
+          style="width: 20%"
+        ></div>
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 overflow-y-auto max-h-[60vh]">
+        <!-- Company Logo -->
+        <div class="flex justify-center mb-6">
+          <div class="relative">
+            <img
+              src="https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=120&h=120"
+              alt="Company Logo"
+              class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shadow-xl border-4 border-white"
+            />
+          </div>
+        </div>
+
+        <!-- Question Image -->
+        <div
+          class="flex justify-center mb-6"
+          id="question-image-container"
+        ></div>
+
+        <!-- Question Content -->
+        <div id="question-content" class="question-slide-in"></div>
+      </div>
+
+      <!-- Navigation -->
+      <div
+        class="px-6 py-4 bg-gray-50 flex items-center justify-between border-t"
+      >
+        <button
+          id="prev-btn"
+          class="flex items-center space-x-2 px-4 py-2 rounded-xl font-medium transition-all"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"
+            ></path>
+          </svg>
+          <span>Previous</span>
+        </button>
+
+        <div class="flex space-x-2" id="progress-dots"></div>
+
+        <button
+          id="next-btn"
+          class="flex items-center space-x-2 px-6 py-2 rounded-xl font-bold text-white transition-all hover:scale-105 shadow-lg"
+        >
+          <span>Next</span>
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            ></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data/themes.js"></script>
+    <script>
+      // Survey preview questions
+      const previewQuestions = [
+        {
+          id: "preview-1",
+          type: "welcome-screen",
+          title: "Welcome to our survey!",
+          description:
+            "This survey will take approximately 3-5 minutes to complete. Your responses will help us improve our services.",
+          required: false,
+          image:
+            "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=400",
+        },
+        {
+          id: "preview-2",
+          type: "single-choice",
+          title: "What industry do you work in?",
+          description: "Choose the industry that best fits your current job",
+          required: true,
+          image:
+            "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=400",
+          options: [
+            { id: "1", text: "Information Technology" },
+            { id: "2", text: "Marketing & Communications" },
+            { id: "3", text: "Finance & Banking" },
+            { id: "4", text: "Education" },
+            { id: "5", text: "Other" },
+          ],
+        },
+        {
+          id: "preview-3",
+          type: "star-rating",
+          title: "How would you rate our service?",
+          image:
+            "https://images.pexels.com/photos/3184639/pexels-photo-3184639.jpeg?auto=compress&cs=tinysrgb&w=400",
+          max: 5,
+          required: true,
+        },
+        {
+          id: "preview-4",
+          type: "multiple-choice",
+          title: "Which features are you interested in?",
+          description: "Select all features you would like us to improve",
+          image:
+            "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=400",
+          required: false,
+          options: [
+            { id: "1", text: "User Interface" },
+            { id: "2", text: "Processing Speed" },
+            { id: "3", text: "Security" },
+            { id: "4", text: "Customer Support" },
+            { id: "5", text: "Mobile Features" },
+          ],
+        },
+        {
+          id: "preview-5",
+          type: "thank-you",
+          title: "Thank you for participating!",
+          description:
+            "Your feedback is very valuable to us. We will carefully review all responses and use them to improve our services.",
+          required: false,
+          image:
+            "https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=400",
+        },
+      ];
+
+      // Get theme from URL parameter or use default
+      const urlParams = new URLSearchParams(window.location.search);
+      const themeId = urlParams.get("theme") || "default";
+      const isAdvance = urlParams.get("mode") === "advance";
+      const colorStyle = urlParams.get("style") || "gradient";
+
+      const currentTheme =
+        colorThemes.find((t) => t.id === themeId) || colorThemes[0];
+      let currentQuestionIndex = 0;
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", () => {
+        updateHeaderStyle();
+        renderQuestion();
+        updateNavigation();
+      });
+
+      function updateHeaderStyle() {
+        const header = document.getElementById("survey-header");
+        const progressBar = document.getElementById("progress-bar");
+
+        const gradient =
+          colorStyle === "solid"
+            ? currentTheme.colors[500]
+            : `linear-gradient(to right, ${currentTheme.colors[500]}, ${currentTheme.colors[600]})`;
+
+        header.style.background = gradient;
+        progressBar.style.background = gradient;
+      }
+
+      function renderQuestion() {
+        const question = previewQuestions[currentQuestionIndex];
+        const contentContainer = document.getElementById("question-content");
+        const imageContainer = document.getElementById(
+          "question-image-container"
+        );
+        const questionCounter = document.getElementById("question-counter");
+
+        // Update counter
+        questionCounter.textContent = `Question ${currentQuestionIndex + 1} / ${
+          previewQuestions.length
+        }`;
+
+        // Update progress bar
+        const progressBar = document.getElementById("progress-bar");
+        const progress =
+          ((currentQuestionIndex + 1) / previewQuestions.length) * 100;
+        progressBar.style.width = `${progress}%`;
+
+        // Render question image
+        if (question.image) {
+          imageContainer.innerHTML = `
+          <div class="relative">
+            <img src="${question.image}" alt="Question illustration"
+              class="w-full max-w-md h-32 sm:h-40 object-cover rounded-2xl shadow-lg">
+          </div>
+        `;
+        } else {
+          imageContainer.innerHTML = "";
+        }
+
+        // Render question content
+        const renderer = new QuestionRenderer(
+          currentTheme,
+          isAdvance,
+          colorStyle
+        );
+        contentContainer.innerHTML = renderer.render(question);
+
+        // Attach event listeners
+        attachQuestionEventListeners();
+
+        // Update progress dots
+        updateProgressDots();
+      }
+
+      function attachQuestionEventListeners() {
+        // Radio options
+        document.querySelectorAll(".radio-option").forEach((label) => {
+          label.addEventListener("click", function () {
+            const questionCard = this.closest(".question-card");
+            questionCard.querySelectorAll(".radio-option").forEach((opt) => {
+              opt.style.borderColor = "transparent";
+            });
+            this.style.borderColor = currentTheme.colors[500];
+          });
+        });
+
+        // Advance options
+        document.querySelectorAll(".advance-option").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const questionCard = this.closest(".question-card");
+            const gradient =
+              colorStyle === "solid"
+                ? currentTheme.colors[500]
+                : `linear-gradient(135deg, ${currentTheme.colors[500]}, ${currentTheme.colors[600]})`;
+
+            questionCard.querySelectorAll(".advance-option").forEach((opt) => {
+              opt.style.background = "white";
+              opt.style.color = "#374151";
+              opt.style.border = `2px solid ${currentTheme.colors[200]}`;
+              opt.querySelector(".check-icon").classList.add("hidden");
+              opt.querySelector('div[class*="bottom-0"]').style.width = "0%";
+            });
+
+            this.style.background = gradient;
+            this.style.color = "white";
+            this.querySelector(".check-icon").classList.remove("hidden");
+            this.querySelector('div[class*="bottom-0"]').style.width = "100%";
+          });
+        });
+
+        // Star rating
+        document.querySelectorAll(".star").forEach((star) => {
+          star.addEventListener("click", function () {
+            const rating = parseInt(this.dataset.rating);
+            const questionCard = this.closest(".question-card");
+            questionCard.querySelectorAll(".star").forEach((s, idx) => {
+              if (idx < rating) {
+                s.setAttribute("fill", currentTheme.colors[500]);
+                s.setAttribute("stroke", currentTheme.colors[500]);
+              } else {
+                s.setAttribute("fill", "none");
+                s.setAttribute("stroke", currentTheme.colors[300]);
+              }
+            });
+          });
+        });
+
+        // Advance checkbox options
+        document.querySelectorAll(".advance-checkbox-option").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const isSelected = this.dataset.selected === "true";
+            const gradient =
+              colorStyle === "solid"
+                ? currentTheme.colors[500]
+                : `linear-gradient(135deg, ${currentTheme.colors[500]}, ${currentTheme.colors[600]})`;
+
+            if (isSelected) {
+              this.dataset.selected = "false";
+              this.style.background = "white";
+              this.style.color = "#374151";
+              this.querySelector(".check-icon").classList.add("hidden");
+            } else {
+              this.dataset.selected = "true";
+              this.style.background = gradient;
+              this.style.color = "white";
+              this.querySelector(".check-icon").classList.remove("hidden");
+            }
+          });
+        });
+      }
+
+      function updateNavigation() {
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const isFirst = currentQuestionIndex === 0;
+        const isLast = currentQuestionIndex === previewQuestions.length - 1;
+
+        // Previous button
+        prevBtn.disabled = isFirst;
+        prevBtn.style.backgroundColor = isFirst ? "#f3f4f6" : "white";
+        prevBtn.style.color = isFirst ? "#9ca3af" : currentTheme.colors[600];
+        prevBtn.style.border = `2px solid ${
+          isFirst ? "#e5e7eb" : currentTheme.colors[200]
+        }`;
+
+        // Next button
+        const gradient =
+          colorStyle === "solid"
+            ? currentTheme.colors[500]
+            : `linear-gradient(to right, ${currentTheme.colors[500]}, ${currentTheme.colors[600]})`;
+
+        nextBtn.style.background = gradient;
+
+        if (isLast) {
+          nextBtn.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>Finish</span>
+        `;
+        } else {
+          nextBtn.innerHTML = `
+          <span>Next</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        `;
+        }
+
+        // Event listeners
+        prevBtn.onclick = () => {
+          if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            renderQuestion();
+            updateNavigation();
+          }
+        };
+
+        nextBtn.onclick = () => {
+          if (currentQuestionIndex < previewQuestions.length - 1) {
+            currentQuestionIndex++;
+            renderQuestion();
+            updateNavigation();
+          } else {
+            window.close();
+          }
+        };
+      }
+
+      function updateProgressDots() {
+        const dotsContainer = document.getElementById("progress-dots");
+        const dots = previewQuestions
+          .map((_, index) => {
+            const bgColor =
+              index <= currentQuestionIndex
+                ? currentTheme.colors[500]
+                : "#e5e7eb";
+            return `<div class="w-2 h-2 rounded-full transition-all" style="background-color: ${bgColor};"></div>`;
+          })
+          .join("");
+        dotsContainer.innerHTML = dots;
+      }
+    </script>
+    <script src="js/questionRenderer.js"></script>
+  </body>
+</html>

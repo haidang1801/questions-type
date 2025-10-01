@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #FFFFFF;
+  min-height: 100vh;
+  color: #000000;
+}
+
+.question-card {
+  @apply rounded-2xl shadow-xl border p-4 sm:p-6 transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] bg-white border-neutral-200 max-w-[430px] mx-auto;
+}
+
+.question-title {
+  @apply text-base sm:text-lg font-bold mb-3 sm:mb-4 leading-tight;
+  color: #111827;
+}
+
+.form-input {
+  @apply w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base border-2 rounded-xl focus:ring-2 focus:border-transparent transition-all duration-200 shadow-sm;
+  background-color: #FFFFFF;
+  border-color: #E5E7EB;
+  color: #000000;
+}
+
+.form-label {
+  @apply block text-xs sm:text-sm font-bold mb-1 sm:mb-2;
+  color: #111827;
+}
+
+.btn-primary {
+  @apply px-4 py-2 sm:px-6 sm:py-3 text-sm sm:text-base font-bold rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 focus:ring-2 focus:ring-offset-2;
+  background-color: #111827;
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 sm:px-6 sm:py-3 text-sm sm:text-base font-bold rounded-xl transition-all duration-300 border-2 shadow-md hover:shadow-lg transform hover:scale-105;
+  background-color: #FFFFFF;
+  color: #6B7280;
+  border-color: #E5E7EB;
+}
+
+.radio-option, .checkbox-option {
+  @apply flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 rounded-xl transition-all duration-300 cursor-pointer border-2 border-transparent hover:shadow-md;
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.star {
+  @apply w-5 h-5 sm:w-6 sm:h-6 cursor-pointer transition-all duration-300 transform hover:scale-125;
+}
+
+/* Choice Questions - Beauty Pink */
+.question-header-choice {
+  @apply bg-gradient-to-r from-beauty-500 to-beauty-600;
+}
+
+/* Input Questions - Health Teal */
+.question-header-input {
+  @apply bg-gradient-to-r from-health-500 to-health-600;
+}
+
+/* Rating Questions - Food Orange */
+.question-header-rating {
+  @apply bg-gradient-to-r from-food-500 to-food-600;
+}
+
+/* Special Questions - Art Purple */
+.question-header-special {
+  @apply bg-gradient-to-r from-art-500 to-art-600;
+}
+
+/* Screen Questions - Pets Brown */
+.question-header-screen {
+  @apply bg-gradient-to-r from-pets-500 to-pets-600;
+}
+
+/* Sports Theme - Red */
+.question-header-sports {
+  @apply bg-gradient-to-r from-sports-500 to-sports-600;
+}
+
+/* Toys Theme - Blue */
+.question-header-toys {
+  @apply bg-gradient-to-r from-toys-500 to-toys-600;
+}
+
+/* Garden Theme - Green */
+.question-header-garden {
+  @apply bg-gradient-to-r from-garden-500 to-garden-600;
+}
